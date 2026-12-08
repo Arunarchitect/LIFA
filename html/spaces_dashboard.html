@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spaces and zones</title>
+<style>
+:root{
+  --paper:#eef1f4; --panel:#fff; --ink:#1b2430; --mute:#5d6b7c; --line:#cfd6de; --accent:#1f5eff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px 28px;border-bottom:2px solid var(--ink);background:var(--panel)}
+h1{margin:0;font-size:22px;font-weight:600}
+h2{margin:0 0 12px;font-size:16px;font-weight:600}
+.sub{color:var(--mute);font-size:13px}
+button,select,input[type=search]{font:inherit;padding:7px 12px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:2px}
+button{background:var(--ink);color:#fff;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+main{max-width:1180px;margin:0 auto;padding:24px 28px 60px}
+#drop{border:2px dashed var(--mute);padding:60px 20px;text-align:center;color:var(--mute);background:var(--panel)}
+#drop.over{border-color:var(--accent);color:var(--accent)}
+.kpis{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--ink);background:var(--panel);margin-bottom:24px}
+.kpi{flex:1 1 160px;padding:14px 18px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0}
+.kpi b{display:block;font-size:28px;font-weight:600;line-height:1.1}
+.kpi span{color:var(--mute);font-size:13px}
+.kpi.warn b{color:#b3261e}
+section{background:var(--panel);border:1px solid var(--line);padding:18px 20px;margin-bottom:20px}
+.row{display:grid;grid-template-columns:150px 1fr 110px;gap:12px;align-items:center;padding:5px 0}
+.row .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .val{text-align:right;font-variant-numeric:tabular-nums}
+.track{height:20px;background:#e6eaef;display:flex;overflow:hidden}
+.seg{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 14px;font-size:13px}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:600;cursor:pointer;user-select:none;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:12px;min-width:2px}
+.chip{display:inline-block;padding:1px 8px;margin:1px 4px 1px 0;font-size:12px;color:#fff;border-radius:2px}
+.est{color:var(--mute);font-size:12px}
+.scroll{overflow-x:auto}
+.note{color:var(--mute);font-size:13px;margin-top:10px}
+@media(max-width:640px){.row{grid-template-columns:90px 1fr 80px}header,main{padding-left:14px;padding-right:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="title">Spaces and zones</h1>
+    <div class="sub" id="meta">Load the JSON exported from Bonsai.</div>
+  </div>
+  <div>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <button id="pick">Open spaces_data.json</button>
+  </div>
+</header>
+<main>
+  <div id="drop">Drop spaces_data.json here, or use the button above.</div>
+  <div id="app" hidden>
+    <div class="kpis" id="kpis"></div>
+    <section>
+      <h2>Area by storey and zone</h2>
+      <div class="legend" id="legend"></div>
+      <div id="storeyBars"></div>
+      <div class="note">Stacked bars colour each space by its first zone, so nothing is counted twice.</div>
+    </section>
+    <section>
+      <h2>Zones</h2>
+      <div id="zoneBars"></div>
+      <div class="note">A space in several zones counts toward each of them.</div>
+    </section>
+    <section>
+      <h2>Spaces</h2>
+      <div class="tools">
+        <select id="fStorey" aria-label="Storey"></select>
+        <select id="fZone" aria-label="Zone"></select>
+        <input type="search" id="fText" placeholder="Search name" aria-label="Search name">
+      </div>
+      <div class="scroll"><table>
+        <thead><tr>
+          <th data-k="name">Name</th><th data-k="storey">Storey</th>
+          <th data-k="zones">Zones</th><th class="num" data-k="area">Area</th><th data-k="area">&nbsp;</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <div class="note">Areas marked "est." were computed from the mesh because the space has no quantity set.</div>
+    </section>
+  </div>
+</main>
+<script>
+const NONE = "(no zone)";
+const PALETTE = ["#1f5eff","#e8590c","#2b9348","#9c36b5","#d4a017","#0b7285","#c2255c","#5f3dc4","#7f5539","#5c940d"];
+const GREY = "#8b95a1";
+let spaces = [], storeys = [], zoneColor = {}, sortKey = "area", sortDir = -1, unit = "m2";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => (n ?? 0).toLocaleString(undefined, {maximumFractionDigits: 1});
+const colorOf = z => z === NONE ? GREY : zoneColor[z];
+
+function load(data){
+  unit = data.area_unit || "m2";
+  spaces = [];
+  storeys = (data.storeys || []).map(s => s.name);
+  (data.storeys || []).forEach(st => st.spaces.forEach(sp => spaces.push({
+    name: sp.long_name || sp.name || "Unnamed", storey: st.name, area: sp.area || 0,
+    est: sp.area_source === "mesh", zones: sp.zones || []
+  })));
+  const zs = [...new Set(spaces.flatMap(s => s.zones))].sort();
+  zoneColor = {}; zs.forEach((z, i) => zoneColor[z] = PALETTE[i % PALETTE.length]);
+  $("title").textContent = data.project || "Spaces and zones";
+  $("meta").textContent = "Exported " + (data.generated || "") + " - areas in " + unit;
+  fillFilters(zs);
+  $("drop").hidden = true; $("app").hidden = false;
+  render();
+}
+
+function fillFilters(zs){
+  $("fStorey").innerHTML = '<option value="">All storeys</option>' + storeys.map(s => `<option>${esc(s)}</option>`).join("");
+  $("fZone").innerHTML = '<option value="">All zones</option><option value="' + NONE + '">' + NONE + '</option>' + zs.map(z => `<option>${esc(z)}</option>`).join("");
+}
+
+function render(){
+  const total = spaces.reduce((a, s) => a + s.area, 0);
+  const noZone = spaces.filter(s => !s.zones.length);
+  const zCount = Object.keys(zoneColor).length;
+  $("kpis").innerHTML =
+    `<div class="kpi"><b>${storeys.length}</b><span>storeys</span></div>` +
+    `<div class="kpi"><b>${spaces.length}</b><span>spaces</span></div>` +
+    `<div class="kpi"><b>${fmt(total)}</b><span>${esc(unit)} total area</span></div>` +
+    `<div class="kpi"><b>${zCount}</b><span>zones</span></div>` +
+    `<div class="kpi ${noZone.length ? "warn" : ""}"><b>${noZone.length}</b><span>spaces with no zone (${fmt(noZone.reduce((a, s) => a + s.area, 0))} ${esc(unit)})</span></div>`;
+
+  const used = [...Object.keys(zoneColor)]; if (noZone.length) used.push(NONE);
+  $("legend").innerHTML = used.map(z => `<span><i style="background:${colorOf(z)}"></i>${esc(z)}</span>`).join("");
+
+  const maxStorey = Math.max(1, ...storeys.map(st => spaces.filter(s => s.storey === st).reduce((a, s) => a + s.area, 0)));
+  $("storeyBars").innerHTML = storeys.slice().reverse().map(st => {
+    const items = spaces.filter(s => s.storey === st);
+    const tot = items.reduce((a, s) => a + s.area, 0);
+    const by = {};
+    items.forEach(s => { const z = s.zones[0] || NONE; by[z] = (by[z] || 0) + s.area; });
+    const segs = Object.entries(by).map(([z, a]) =>
+      `<div class="seg" title="${esc(z)}: ${fmt(a)} ${esc(unit)}" style="width:${a / maxStorey * 100}%;background:${colorOf(z)}"></div>`).join("");
+    return `<div class="row"><div class="lbl" title="${esc(st)}">${esc(st)}</div><div class="track">${segs}</div><div class="val">${fmt(tot)} ${esc(unit)}</div></div>`;
+  }).join("");
+
+  const zt = {};
+  spaces.forEach(s => (s.zones.length ? s.zones : [NONE]).forEach(z => { zt[z] = zt[z] || {a: 0, n: 0}; zt[z].a += s.area; zt[z].n++; }));
+  const zmax = Math.max(1, ...Object.values(zt).map(v => v.a));
+  $("zoneBars").innerHTML = Object.entries(zt).sort((a, b) => b[1].a - a[1].a).map(([z, v]) =>
+    `<div class="row"><div class="lbl" title="${esc(z)}">${esc(z)}</div><div class="track"><div class="seg" style="width:${v.a / zmax * 100}%;background:${colorOf(z)}"></div></div><div class="val">${fmt(v.a)} ${esc(unit)} (${v.n})</div></div>`).join("");
+
+  renderRows();
+}
+
+function renderRows(){
+  const fs = $("fStorey").value, fz = $("fZone").value, ft = $("fText").value.trim().toLowerCase();
+  let list = spaces.filter(s =>
+    (!fs || s.storey === fs) &&
+    (!fz || (fz === NONE ? !s.zones.length : s.zones.includes(fz))) &&
+    (!ft || s.name.toLowerCase().includes(ft)));
+  list.sort((a, b) => {
+    const A = sortKey === "zones" ? a.zones.join() : a[sortKey], B = sortKey === "zones" ? b.zones.join() : b[sortKey];
+    return (typeof A === "number" ? A - B : String(A).localeCompare(String(B))) * sortDir;
+  });
+  const mx = Math.max(1, ...list.map(s => s.area));
+  $("rows").innerHTML = list.map(s => {
+    const chips = (s.zones.length ? s.zones : [NONE]).map(z => `<span class="chip" style="background:${colorOf(z)}">${esc(z)}</span>`).join("");
+    const c = colorOf(s.zones[0] || NONE);
+    return `<tr><td>${esc(s.name)}</td><td>${esc(s.storey)}</td><td>${chips}</td>` +
+      `<td class="num">${fmt(s.area)} ${esc(unit)}${s.est ? ' <span class="est">est.</span>' : ""}</td>` +
+      `<td style="width:26%"><div class="bar" style="width:${s.area / mx * 100}%;background:${c}"></div></td></tr>`;
+  }).join("") || '<tr><td colspan="5">No spaces match.</td></tr>';
+}
+
+document.querySelectorAll("th[data-k]").forEach(th => th.addEventListener("click", () => {
+  const k = th.dataset.k;
+  sortDir = sortKey === k ? -sortDir : (k === "area" ? -1 : 1); sortKey = k; renderRows();
+}));
+["fStorey", "fZone"].forEach(id => $(id).addEventListener("change", renderRows));
+$("fText").addEventListener("input", renderRows);
+
+function readFile(f){
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { try { load(JSON.parse(r.result)); } catch (e) { $("drop").textContent = "Could not read that file: " + e.message; $("drop").hidden = false; } };
+  r.readAsText(f);
+}
+$("pick").onclick = () => $("file").click();
+$("file").onchange = e => readFile(e.target.files[0]);
+document.addEventListener("dragover", e => { e.preventDefault(); $("drop").classList.add("over"); });
+document.addEventListener("dragleave", () => $("drop").classList.remove("over"));
+document.addEventListener("drop", e => { e.preventDefault(); $("drop").classList.remove("over"); readFile(e.dataTransfer.files[0]); });
+</script>
+</body>
+</html>
