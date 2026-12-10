@@ -5,29 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spaces and zones</title>
 <style>
-:root{
-  --paper:#eef1f4; --panel:#fff; --ink:#1b2430; --mute:#5d6b7c; --line:#cfd6de; --accent:#1f5eff;
-}
+:root{--paper:#eef1f4;--panel:#fff;--ink:#1b2430;--mute:#5d6b7c;--line:#cfd6de;--accent:#1f5eff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
 header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px 28px;border-bottom:2px solid var(--ink);background:var(--panel)}
 h1{margin:0;font-size:22px;font-weight:600}
-h2{margin:0 0 12px;font-size:16px;font-weight:600}
+h2{margin:0;font-size:16px;font-weight:600}
 .sub{color:var(--mute);font-size:13px}
 button,select,input[type=search]{font:inherit;padding:7px 12px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:2px}
-button{background:var(--ink);color:#fff;cursor:pointer}
+button.primary{background:var(--ink);color:#fff;cursor:pointer}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.hdr-right{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.toggle{display:inline-flex}
+.toggle button{cursor:pointer;border-radius:0;margin:0}
+.toggle button+button{border-left:0}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
 main{max-width:1180px;margin:0 auto;padding:24px 28px 60px}
 #drop{border:2px dashed var(--mute);padding:60px 20px;text-align:center;color:var(--mute);background:var(--panel)}
 #drop.over{border-color:var(--accent);color:var(--accent)}
-.kpis{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--ink);background:var(--panel);margin-bottom:24px}
+.kpis{display:flex;flex-wrap:wrap;border:1px solid var(--ink);background:var(--panel);margin-bottom:24px}
 .kpi{flex:1 1 160px;padding:14px 18px;border-right:1px solid var(--line)}
 .kpi:last-child{border-right:0}
 .kpi b{display:block;font-size:28px;font-weight:600;line-height:1.1}
 .kpi span{color:var(--mute);font-size:13px}
 .kpi.warn b{color:#b3261e}
 section{background:var(--panel);border:1px solid var(--line);padding:18px 20px;margin-bottom:20px}
-.row{display:grid;grid-template-columns:150px 1fr 110px;gap:12px;align-items:center;padding:5px 0}
+.sec-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sec-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sec-tools label{font-size:14px;display:inline-flex;gap:6px;align-items:center}
+/* zone filter */
+.zf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.zf .zl{font-size:13px;color:var(--mute);margin-right:4px}
+.zf .mini{padding:4px 10px;font-size:13px;cursor:pointer}
+.zc{display:inline-flex;gap:7px;align-items:center;cursor:pointer;padding:4px 11px;font-size:13px;border:1px solid var(--zc);background:var(--zc);color:#fff;border-radius:99px}
+.zc[aria-pressed="false"]{background:var(--panel);color:var(--mute);border-color:var(--line);text-decoration:line-through}
+.zc[aria-pressed="false"] i{background:var(--line)}
+.zc i{width:9px;height:9px;border-radius:50%;background:#fff;display:block}
+/* donut */
+.pie-wrap{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:32px;align-items:center}
+.pie-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+#pie path,#pie circle.ring{transition:opacity .15s,transform .15s;transform-origin:100px 100px;cursor:pointer}
+#pie.hl path,#pie.hl circle.ring{opacity:.28}
+#pie.hl .on{opacity:1!important;transform:scale(1.035)}
+#pie .pl{font-size:9px;font-weight:600;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.4);stroke-width:2.2px}
+#pie .c1{font-size:19px;font-weight:600;fill:var(--ink);text-anchor:middle}
+#pie .c2{font-size:8.5px;fill:var(--mute);text-anchor:middle}
+.lg-list{display:flex;flex-direction:column}
+.lg{display:grid;grid-template-columns:14px 1fr auto 52px;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 6px;cursor:pointer;border-radius:0;position:relative}
+.lg:hover,.lg.on{background:#f3f6f9}
+.lg i{width:12px;height:12px;display:block;border-radius:2px}
+.lg .a,.lg .p{text-align:right;font-variant-numeric:tabular-nums}
+.lg .p{font-weight:600}
+.lg .share{position:absolute;left:0;bottom:0;height:3px}
+.row{display:grid;grid-template-columns:150px 1fr 130px;gap:12px;align-items:center;padding:5px 0}
 .row .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .val{text-align:right;font-variant-numeric:tabular-nums}
 .track{height:20px;background:#e6eaef;display:flex;overflow:hidden}
@@ -37,14 +67,21 @@ section{background:var(--panel);border:1px solid var(--line);padding:18px 20px;m
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
-th{font-weight:600;cursor:pointer;user-select:none;white-space:nowrap}
+th{font-weight:600;white-space:nowrap}
+th[data-k]{cursor:pointer;user-select:none}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .bar{height:12px;min-width:2px}
 .chip{display:inline-block;padding:1px 8px;margin:1px 4px 1px 0;font-size:12px;color:#fff;border-radius:2px}
 .est{color:var(--mute);font-size:12px}
 .scroll{overflow-x:auto}
 .note{color:var(--mute);font-size:13px;margin-top:10px}
-@media(max-width:640px){.row{grid-template-columns:90px 1fr 80px}header,main{padding-left:14px;padding-right:14px}}
+.empty{color:var(--mute);padding:30px 0}
+@media(max-width:700px){
+  .pie-wrap{grid-template-columns:1fr}
+  .row{grid-template-columns:90px 1fr 90px}
+  header,main{padding-left:14px;padding-right:14px}
+}
+@media(prefers-reduced-motion:reduce){#pie path,#pie circle.ring{transition:none}}
 </style>
 </head>
 <body>
@@ -53,28 +90,56 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
     <h1 id="title">Spaces and zones</h1>
     <div class="sub" id="meta">Load the JSON exported from Bonsai.</div>
   </div>
-  <div>
+  <div class="hdr-right">
+    <div class="toggle" role="group" aria-label="Area unit">
+      <button type="button" data-u="m2" aria-pressed="true">m&sup2;</button>
+      <button type="button" data-u="ft2" aria-pressed="false">sq ft</button>
+    </div>
     <input type="file" id="file" accept=".json,application/json" hidden>
-    <button id="pick">Open spaces_data.json</button>
+    <button type="button" class="primary" id="pick">Open spaces_data.json</button>
   </div>
 </header>
 <main>
   <div id="drop">Drop spaces_data.json here, or use the button above.</div>
   <div id="app" hidden>
     <div class="kpis" id="kpis"></div>
+
     <section>
-      <h2>Area by storey and zone</h2>
+      <div class="sec-head">
+        <h2>Zone share of area</h2>
+        <div class="sec-tools">
+          <select id="pieStorey" aria-label="Floor for pie chart"></select>
+          <label><input type="checkbox" id="pieHideNone"> Hide spaces with no zone</label>
+        </div>
+      </div>
+      <div class="zf" id="zf">
+        <span class="zl">Show zones:</span>
+        <button type="button" class="mini" id="zAll">Select all</button>
+        <button type="button" class="mini" id="zNone">Unselect all</button>
+        <span id="zChips" style="display:contents"></span>
+      </div>
+      <div class="pie-wrap">
+        <svg id="pie" viewBox="0 0 200 200" role="img" aria-label="Donut chart of zone area"></svg>
+        <div class="lg-list" id="pieLegend"></div>
+      </div>
+      <div class="note">Each space counts under its first zone, so slices add up to the floor total. Hover to focus a zone, click it to filter the space table. Double-click a zone chip to show only that zone. Zone selection also applies to the bar charts below.</div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Area by storey and zone</h2></div>
       <div class="legend" id="legend"></div>
       <div id="storeyBars"></div>
       <div class="note">Stacked bars colour each space by its first zone, so nothing is counted twice.</div>
     </section>
+
     <section>
-      <h2>Zones</h2>
+      <div class="sec-head"><h2>Zones</h2></div>
       <div id="zoneBars"></div>
       <div class="note">A space in several zones counts toward each of them.</div>
     </section>
-    <section>
-      <h2>Spaces</h2>
+
+    <section id="spacesSec">
+      <div class="sec-head"><h2>Spaces</h2></div>
       <div class="tools">
         <select id="fStorey" aria-label="Storey"></select>
         <select id="fZone" aria-label="Zone"></select>
@@ -83,7 +148,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
       <div class="scroll"><table>
         <thead><tr>
           <th data-k="name">Name</th><th data-k="storey">Storey</th>
-          <th data-k="zones">Zones</th><th class="num" data-k="area">Area</th><th data-k="area">&nbsp;</th>
+          <th data-k="zones">Zones</th><th class="num" data-k="area">Area</th><th aria-hidden="true"></th>
         </tr></thead>
         <tbody id="rows"></tbody>
       </table></div>
@@ -95,99 +160,201 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 const NONE = "(no zone)";
 const PALETTE = ["#1f5eff","#e8590c","#2b9348","#9c36b5","#d4a017","#0b7285","#c2255c","#5f3dc4","#7f5539","#5c940d"];
 const GREY = "#8b95a1";
-let spaces = [], storeys = [], zoneColor = {}, sortKey = "area", sortDir = -1, unit = "m2";
+const FT2 = 10.7639104;
+let spaces = [], storeys = [], zoneColor = {}, sortKey = "area", sortDir = -1, mode = "m2";
+let hidden = new Set(), center = {a: "", b: ""};
+
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt = n => (n ?? 0).toLocaleString(undefined, {maximumFractionDigits: 1});
+const conv = a => mode === "ft2" ? a * FT2 : a;
+const fmt = n => (n ?? 0).toLocaleString(undefined, {maximumFractionDigits: n >= 100 ? 0 : 1});
+const uLabel = () => mode === "ft2" ? "sq ft" : "m\u00b2";
+const A = a => fmt(conv(a)) + " " + uLabel();
 const colorOf = z => z === NONE ? GREY : zoneColor[z];
 
 function load(data){
-  unit = data.area_unit || "m2";
+  const toM2 = /ft/i.test(data.area_unit || "") ? 1 / FT2 : 1;
   spaces = [];
   storeys = (data.storeys || []).map(s => s.name);
-  (data.storeys || []).forEach(st => st.spaces.forEach(sp => spaces.push({
-    name: sp.long_name || sp.name || "Unnamed", storey: st.name, area: sp.area || 0,
+  (data.storeys || []).forEach(st => (st.spaces || []).forEach(sp => spaces.push({
+    name: sp.long_name || sp.name || "Unnamed", storey: st.name, area: (sp.area || 0) * toM2,
     est: sp.area_source === "mesh", zones: sp.zones || []
   })));
   const zs = [...new Set(spaces.flatMap(s => s.zones))].sort();
   zoneColor = {}; zs.forEach((z, i) => zoneColor[z] = PALETTE[i % PALETTE.length]);
+  hidden = new Set();
   $("title").textContent = data.project || "Spaces and zones";
-  $("meta").textContent = "Exported " + (data.generated || "") + " - areas in " + unit;
+  $("meta").textContent = "Exported " + (data.generated || "");
   fillFilters(zs);
+  $("zChips").innerHTML = zs.map(z =>
+    `<button type="button" class="zc" data-z="${esc(z)}" aria-pressed="true" style="--zc:${colorOf(z)}" title="Click to hide or show. Double-click to show only this zone."><i></i>${esc(z)}</button>`).join("");
   $("drop").hidden = true; $("app").hidden = false;
   render();
 }
 
 function fillFilters(zs){
-  $("fStorey").innerHTML = '<option value="">All storeys</option>' + storeys.map(s => `<option>${esc(s)}</option>`).join("");
+  const opts = storeys.map(s => `<option>${esc(s)}</option>`).join("");
+  $("fStorey").innerHTML = '<option value="">All storeys</option>' + opts;
+  $("pieStorey").innerHTML = '<option value="">All floors</option>' + opts;
   $("fZone").innerHTML = '<option value="">All zones</option><option value="' + NONE + '">' + NONE + '</option>' + zs.map(z => `<option>${esc(z)}</option>`).join("");
 }
 
+function syncZoneUI(){
+  document.querySelectorAll(".zc").forEach(b => b.setAttribute("aria-pressed", String(!hidden.has(b.dataset.z))));
+  $("pieHideNone").checked = hidden.has(NONE);
+}
+
 function render(){
+  syncZoneUI();
   const total = spaces.reduce((a, s) => a + s.area, 0);
   const noZone = spaces.filter(s => !s.zones.length);
   const zCount = Object.keys(zoneColor).length;
   $("kpis").innerHTML =
     `<div class="kpi"><b>${storeys.length}</b><span>storeys</span></div>` +
     `<div class="kpi"><b>${spaces.length}</b><span>spaces</span></div>` +
-    `<div class="kpi"><b>${fmt(total)}</b><span>${esc(unit)} total area</span></div>` +
+    `<div class="kpi"><b>${fmt(conv(total))}</b><span>${uLabel()} total area</span></div>` +
     `<div class="kpi"><b>${zCount}</b><span>zones</span></div>` +
-    `<div class="kpi ${noZone.length ? "warn" : ""}"><b>${noZone.length}</b><span>spaces with no zone (${fmt(noZone.reduce((a, s) => a + s.area, 0))} ${esc(unit)})</span></div>`;
+    `<div class="kpi ${noZone.length ? "warn" : ""}"><b>${noZone.length}</b><span>spaces with no zone (${A(noZone.reduce((a, s) => a + s.area, 0))})</span></div>`;
 
-  const used = [...Object.keys(zoneColor)]; if (noZone.length) used.push(NONE);
+  renderPie();
+
+  const used = Object.keys(zoneColor).filter(z => !hidden.has(z)); if (noZone.length && !hidden.has(NONE)) used.push(NONE);
   $("legend").innerHTML = used.map(z => `<span><i style="background:${colorOf(z)}"></i>${esc(z)}</span>`).join("");
 
-  const maxStorey = Math.max(1, ...storeys.map(st => spaces.filter(s => s.storey === st).reduce((a, s) => a + s.area, 0)));
+  const maxStorey = Math.max(1, ...storeys.map(st => spaces.filter(s => s.storey === st && !hidden.has(s.zones[0] || NONE)).reduce((a, s) => a + s.area, 0)));
   $("storeyBars").innerHTML = storeys.slice().reverse().map(st => {
-    const items = spaces.filter(s => s.storey === st);
+    const items = spaces.filter(s => s.storey === st && !hidden.has(s.zones[0] || NONE));
     const tot = items.reduce((a, s) => a + s.area, 0);
     const by = {};
     items.forEach(s => { const z = s.zones[0] || NONE; by[z] = (by[z] || 0) + s.area; });
     const segs = Object.entries(by).map(([z, a]) =>
-      `<div class="seg" title="${esc(z)}: ${fmt(a)} ${esc(unit)}" style="width:${a / maxStorey * 100}%;background:${colorOf(z)}"></div>`).join("");
-    return `<div class="row"><div class="lbl" title="${esc(st)}">${esc(st)}</div><div class="track">${segs}</div><div class="val">${fmt(tot)} ${esc(unit)}</div></div>`;
+      `<div class="seg" title="${esc(z)}: ${A(a)}" style="width:${a / maxStorey * 100}%;background:${colorOf(z)}"></div>`).join("");
+    return `<div class="row"><div class="lbl" title="${esc(st)}">${esc(st)}</div><div class="track">${segs}</div><div class="val">${A(tot)}</div></div>`;
   }).join("");
 
   const zt = {};
-  spaces.forEach(s => (s.zones.length ? s.zones : [NONE]).forEach(z => { zt[z] = zt[z] || {a: 0, n: 0}; zt[z].a += s.area; zt[z].n++; }));
+  spaces.forEach(s => (s.zones.length ? s.zones : [NONE]).forEach(z => { if (hidden.has(z)) return; zt[z] = zt[z] || {a: 0, n: 0}; zt[z].a += s.area; zt[z].n++; }));
   const zmax = Math.max(1, ...Object.values(zt).map(v => v.a));
   $("zoneBars").innerHTML = Object.entries(zt).sort((a, b) => b[1].a - a[1].a).map(([z, v]) =>
-    `<div class="row"><div class="lbl" title="${esc(z)}">${esc(z)}</div><div class="track"><div class="seg" style="width:${v.a / zmax * 100}%;background:${colorOf(z)}"></div></div><div class="val">${fmt(v.a)} ${esc(unit)} (${v.n})</div></div>`).join("");
+    `<div class="row"><div class="lbl" title="${esc(z)}">${esc(z)}</div><div class="track"><div class="seg" style="width:${v.a / zmax * 100}%;background:${colorOf(z)}"></div></div><div class="val">${A(v.a)} (${v.n})</div></div>`).join("") || '<div class="empty">All zones are hidden.</div>';
 
   renderRows();
 }
 
+function setCenter(a, b){
+  $("pie").querySelector(".c1").textContent = a;
+  $("pie").querySelector(".c2").textContent = b;
+}
+function focusZone(z){
+  const pie = $("pie");
+  pie.classList.toggle("hl", !!z);
+  pie.querySelectorAll("[data-z]").forEach(n => n.classList.toggle("on", n.dataset.z === z));
+  document.querySelectorAll(".lg").forEach(n => n.classList.toggle("on", n.dataset.z === z));
+  if (!z) return setCenter(center.a, center.b);
+  const n = pie.querySelector(`[data-z="${CSS.escape(z)}"]`);
+  if (n) setCenter(n.dataset.p, z.length > 22 ? z.slice(0, 21) + "\u2026" : z);
+}
+
+function renderPie(){
+  const sel = $("pieStorey").value;
+  const by = {};
+  spaces.filter(s => !sel || s.storey === sel).forEach(s => {
+    const z = s.zones[0] || NONE;
+    if (hidden.has(z)) return;
+    by[z] = (by[z] || 0) + s.area;
+  });
+  const entries = Object.entries(by).filter(([, a]) => a > 0).sort((a, b) => b[1] - a[1]);
+  const total = entries.reduce((a, [, v]) => a + v, 0);
+  const label = sel || "All floors";
+
+  if (!total){
+    $("pie").innerHTML = "";
+    $("pieLegend").innerHTML = '<div class="empty">No area to show. Select at least one zone.</div>';
+    return;
+  }
+
+  const cx = 100, cy = 100, R = 92, r = 58, mid = (R + r) / 2;
+  let ang = -Math.PI / 2, out = "", labels = "";
+  entries.forEach(([z, a]) => {
+    const frac = a / total, end = ang + frac * 2 * Math.PI, pct = (frac * 100).toFixed(1) + "%";
+    const attrs = `data-z="${esc(z)}" data-p="${pct}" fill="${colorOf(z)}"`;
+    const tip = `<title>${esc(z)}: ${A(a)} (${pct})</title>`;
+    if (frac > 0.9999){
+      out += `<circle class="ring" ${attrs.replace("fill=", "stroke=")} fill="none" stroke-width="${R - r}" cx="${cx}" cy="${cy}" r="${mid}">${tip}</circle>`;
+    } else {
+      const P = (rad, t) => (cx + rad * Math.cos(t)).toFixed(2) + " " + (cy + rad * Math.sin(t)).toFixed(2), big = frac > 0.5 ? 1 : 0;
+      out += `<path ${attrs} stroke="#fff" stroke-width="1.5" d="M${P(R, ang)}A${R} ${R} 0 ${big} 1 ${P(R, end)}L${P(r, end)}A${r} ${r} 0 ${big} 0 ${P(r, ang)}Z">${tip}</path>`;
+    }
+    if (frac >= 0.05){ const m = (ang + end) / 2; labels += `<text class="pl" x="${(cx + mid * Math.cos(m)).toFixed(1)}" y="${(cy + mid * Math.sin(m)).toFixed(1)}">${Math.round(frac * 100)}%</text>`; }
+    ang = end;
+  });
+  center = {a: fmt(conv(total)), b: uLabel() + " \u00b7 " + label};
+  $("pie").innerHTML = out + labels + `<text class="c1" x="100" y="102"></text><text class="c2" x="100" y="116"></text>`;
+  setCenter(center.a, center.b);
+
+  $("pieLegend").innerHTML = entries.map(([z, a]) =>
+    `<button type="button" class="lg" data-z="${esc(z)}"><i style="background:${colorOf(z)}"></i><span>${esc(z)}</span><span class="a">${A(a)}</span><span class="p">${(a / total * 100).toFixed(1)}%</span><span class="share" style="width:${a / entries[0][1] * 100}%;background:${colorOf(z)}"></span></button>`).join("");
+}
+
 function renderRows(){
   const fs = $("fStorey").value, fz = $("fZone").value, ft = $("fText").value.trim().toLowerCase();
-  let list = spaces.filter(s =>
+  const list = spaces.filter(s =>
     (!fs || s.storey === fs) &&
     (!fz || (fz === NONE ? !s.zones.length : s.zones.includes(fz))) &&
     (!ft || s.name.toLowerCase().includes(ft)));
   list.sort((a, b) => {
-    const A = sortKey === "zones" ? a.zones.join() : a[sortKey], B = sortKey === "zones" ? b.zones.join() : b[sortKey];
-    return (typeof A === "number" ? A - B : String(A).localeCompare(String(B))) * sortDir;
+    const X = sortKey === "zones" ? a.zones.join() : a[sortKey], Y = sortKey === "zones" ? b.zones.join() : b[sortKey];
+    return (typeof X === "number" ? X - Y : String(X).localeCompare(String(Y))) * sortDir;
   });
   const mx = Math.max(1, ...list.map(s => s.area));
   $("rows").innerHTML = list.map(s => {
     const chips = (s.zones.length ? s.zones : [NONE]).map(z => `<span class="chip" style="background:${colorOf(z)}">${esc(z)}</span>`).join("");
     const c = colorOf(s.zones[0] || NONE);
     return `<tr><td>${esc(s.name)}</td><td>${esc(s.storey)}</td><td>${chips}</td>` +
-      `<td class="num">${fmt(s.area)} ${esc(unit)}${s.est ? ' <span class="est">est.</span>' : ""}</td>` +
+      `<td class="num">${A(s.area)}${s.est ? ' <span class="est">est.</span>' : ""}</td>` +
       `<td style="width:26%"><div class="bar" style="width:${s.area / mx * 100}%;background:${c}"></div></td></tr>`;
   }).join("") || '<tr><td colspan="5">No spaces match.</td></tr>';
 }
 
+/* events */
 document.querySelectorAll("th[data-k]").forEach(th => th.addEventListener("click", () => {
   const k = th.dataset.k;
   sortDir = sortKey === k ? -sortDir : (k === "area" ? -1 : 1); sortKey = k; renderRows();
 }));
 ["fStorey", "fZone"].forEach(id => $(id).addEventListener("change", renderRows));
 $("fText").addEventListener("input", renderRows);
+$("pieStorey").addEventListener("change", renderPie);
+$("pieHideNone").addEventListener("change", e => { e.target.checked ? hidden.add(NONE) : hidden.delete(NONE); render(); });
+$("zAll").onclick = () => { hidden.clear(); render(); };
+$("zNone").onclick = () => { hidden = new Set([...Object.keys(zoneColor), NONE]); render(); };
+$("zChips").addEventListener("click", e => {
+  const b = e.target.closest(".zc"); if (!b || e.detail > 1) return;
+  hidden.has(b.dataset.z) ? hidden.delete(b.dataset.z) : hidden.add(b.dataset.z); render();
+});
+$("zChips").addEventListener("dblclick", e => {
+  const b = e.target.closest(".zc"); if (!b) return;
+  hidden = new Set([...Object.keys(zoneColor), NONE]); hidden.delete(b.dataset.z); render();
+});
+const hoverZ = e => { const n = e.target.closest("[data-z]"); focusZone(n && n.closest("#pie, #pieLegend") ? n.dataset.z : null); };
+["pie", "pieLegend"].forEach(id => { $(id).addEventListener("mouseover", hoverZ); $(id).addEventListener("mouseleave", () => focusZone(null)); $(id).addEventListener("focusin", hoverZ); $(id).addEventListener("focusout", () => focusZone(null)); });
+function goTable(z){
+  $("fStorey").value = $("pieStorey").value;
+  $("fZone").value = z;
+  renderRows();
+  $("spacesSec").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+}
+$("pieLegend").addEventListener("click", e => { const b = e.target.closest(".lg"); if (b) goTable(b.dataset.z); });
+$("pie").addEventListener("click", e => { const n = e.target.closest("[data-z]"); if (n) goTable(n.dataset.z); });
+document.querySelectorAll(".toggle button").forEach(b => b.addEventListener("click", () => {
+  mode = b.dataset.u;
+  document.querySelectorAll(".toggle button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  if (spaces.length) render();
+}));
 
 function readFile(f){
   if (!f) return;
   const r = new FileReader();
-  r.onload = () => { try { load(JSON.parse(r.result)); } catch (e) { $("drop").textContent = "Could not read that file: " + e.message; $("drop").hidden = false; } };
+  r.onload = () => { try { load(JSON.parse(r.result)); } catch (e) { $("drop").textContent = "Could not read that file: " + e.message; $("drop").hidden = false; $("app").hidden = true; } };
   r.readAsText(f);
 }
 $("pick").onclick = () => $("file").click();

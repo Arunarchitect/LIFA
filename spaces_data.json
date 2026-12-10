@@ -1,0 +1,1098 @@
+{
+  "project": "My Project",
+  "generated": "2026-12-08T15:01:48",
+  "area_unit": "m2",
+  "storeys": [
+    {
+      "name": "GF",
+      "elevation": null,
+      "spaces": [
+        {
+          "id": "03lsZpnBvTxBtYYmW_XYt8",
+          "name": "Mandrel Storage",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 63.0,
+          "area_source": "qto",
+          "volume": 503.99997662678356,
+          "height": 8.0,
+          "zones": []
+        },
+        {
+          "id": "1wonfYTIzL6fGfJ0YtI01Y",
+          "name": "Fibre Glass Storing",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 23.522,
+          "area_source": "qto",
+          "volume": 94.08999999999999,
+          "height": 4.0,
+          "zones": []
+        },
+        {
+          "id": "1V$sLxa7LPbvgQa3itgRiD",
+          "name": "Mandrel Preparing for Winding Area",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 63.0,
+          "area_source": "qto",
+          "volume": 503.9999771118164,
+          "height": 8.0,
+          "zones": []
+        },
+        {
+          "id": "0NBytiT8LOoPBng6BY8CNx",
+          "name": "Filament Winding Area 1",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 135.0,
+          "area_source": "qto",
+          "volume": 1080.0,
+          "height": 8.0,
+          "zones": []
+        },
+        {
+          "id": "0bfxE0V2DSBOM8IBauvFur",
+          "name": "Manhole Preparing Area",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 72.0,
+          "area_source": "qto",
+          "volume": 288.0,
+          "height": 4.0,
+          "zones": []
+        },
+        {
+          "id": "1q63vJ1FPORACE7Aohb79Y",
+          "name": "Resin Storage and Mixing Tank",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 54.0,
+          "area_source": "qto",
+          "volume": 216.0,
+          "height": 4.0,
+          "zones": []
+        },
+        {
+          "id": "3ewj8jTcXVI8NqfZZevIZV",
+          "name": "Man Made Fittings Production Area",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 72.0,
+          "area_source": "qto",
+          "volume": 288.0,
+          "height": 4.0,
+          "zones": []
+        },
+        {
+          "id": "21KuverUrQL97sw3S6mx37",
+          "name": "Air Compression Area",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 7.5,
+          "area_source": "qto",
+          "volume": 30.0,
+          "height": 4.0,
+          "zones": []
+        },
+        {
+          "id": "0kWqHmaQfUsQMF9ZcgQvYt",
+          "name": "Fabrication Area",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 195.0,
+          "area_source": "qto",
+          "volume": 1365.0,
+          "height": 7.0,
+          "zones": [
+            "Fabrication"
+          ]
+        },
+        {
+          "id": "3SX8yRXiXKUA9AipCEDsm1",
+          "name": "Calibration Area",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 71.4,
+          "area_source": "qto",
+          "volume": 285.59998804330826,
+          "height": 4.0,
+          "zones": []
+        },
+        {
+          "id": "3LQBDIbzXRrhqdfeo5MJ8W",
+          "name": "CNC Operators Room 1",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 4.41,
+          "area_source": "qto",
+          "volume": 17.64,
+          "height": 4.0,
+          "zones": []
+        },
+        {
+          "id": "0NjKgHCcXLC867_DLcuc8g",
+          "name": "Curing Area / Oven",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 90.0,
+          "area_source": "qto",
+          "volume": 720.0,
+          "height": 8.0,
+          "zones": []
+        },
+        {
+          "id": "20ppUYHgnOFOYGa2PwikRU",
+          "name": "Hydraulic Press",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 9.0,
+          "area_source": "qto",
+          "volume": 36.0,
+          "height": 4.0,
+          "zones": []
+        },
+        {
+          "id": "3eNmLnYJbQ6edZG$c_rrMt",
+          "name": "Testing Area Hydrostatic",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 59.5,
+          "area_source": "qto",
+          "volume": 238.0,
+          "height": 4.0,
+          "zones": []
+        },
+        {
+          "id": "0EQbc3WHTRQvQm9E73aimP",
+          "name": "Demoulding Area",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 63.0,
+          "area_source": "qto",
+          "volume": 252.00001523494504,
+          "height": 4.0,
+          "zones": []
+        },
+        {
+          "id": "1H8Mnj2yH7pPEuLZh5Omwo",
+          "name": "Demoulding Area",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 71.4,
+          "area_source": "qto",
+          "volume": 285.59998095035553,
+          "height": 4.0,
+          "zones": []
+        },
+        {
+          "id": "1$Pq9waCH9RPev2Oyz_Ruw",
+          "name": "ReceptionandWaiting",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 57.941,
+          "area_source": "qto",
+          "volume": 166.67885825625092,
+          "height": 2.87670636177063,
+          "zones": [
+            "Admin"
+          ]
+        },
+        {
+          "id": "1MLaQTEs16y8eEzVRaQ1Ku",
+          "name": "Admin Zone",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 55.534,
+          "area_source": "qto",
+          "volume": 159.753897625885,
+          "height": 2.87670636177063,
+          "zones": [
+            "Admin"
+          ]
+        },
+        {
+          "id": "2qtEV6ixr0cOUK9Hjqilz9",
+          "name": "AdminOffice",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 51.382,
+          "area_source": "qto",
+          "volume": 147.81198028436455,
+          "height": 2.87670636177063,
+          "zones": [
+            "Admin"
+          ]
+        },
+        {
+          "id": "1DbwCuJZ12TxFTFT$0l1PB",
+          "name": "Lift",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 7.453,
+          "area_source": "qto",
+          "volume": 21.439848601745705,
+          "height": 2.876707077026367,
+          "zones": [
+            "Vertical Circulation"
+          ]
+        },
+        {
+          "id": "0Ww$6g9c18whLapo3b1OSu",
+          "name": "Lift",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 7.453,
+          "area_source": "qto",
+          "volume": 21.439848601745705,
+          "height": 2.876707077026367,
+          "zones": [
+            "Vertical Circulation"
+          ]
+        },
+        {
+          "id": "3Cdbz4qbnBmxdC4ssFRCj5",
+          "name": "Toilets",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 18.555,
+          "area_source": "qto",
+          "volume": 53.3786989716643,
+          "height": 2.87670636177063,
+          "zones": [
+            "Sanitation"
+          ]
+        },
+        {
+          "id": "0USh9_zAX1Vvy46yT4dOg9",
+          "name": "Stair",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 17.057,
+          "area_source": "qto",
+          "volume": 49.06750602540645,
+          "height": 2.876707077026367,
+          "zones": [
+            "Vertical Circulation"
+          ]
+        },
+        {
+          "id": "2nHj$E6If16vrTK_E3GsED",
+          "name": "Lab Documentation",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 53.536,
+          "area_source": "qto",
+          "volume": 154.0077538365032,
+          "height": 2.87670636177063,
+          "zones": [
+            "Testing and QC"
+          ]
+        },
+        {
+          "id": "3FvrHDrrnDX8IXvutH3Xln",
+          "name": "Discussion",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 37.203,
+          "area_source": "qto",
+          "volume": 107.0214436284109,
+          "height": 2.87670636177063,
+          "zones": [
+            "Business Incubation"
+          ]
+        },
+        {
+          "id": "06i7eXMoX5y942YemvZB5b",
+          "name": "Conference",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 37.203,
+          "area_source": "qto",
+          "volume": 107.0214436284109,
+          "height": 2.87670636177063,
+          "zones": [
+            "Common Facilities and Building Services"
+          ]
+        },
+        {
+          "id": "07vpSD6ff5aPPLE449Q6Vz",
+          "name": "Toilet",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 17.65,
+          "area_source": "qto",
+          "volume": 50.77438403458994,
+          "height": 2.87670636177063,
+          "zones": [
+            "Sanitation"
+          ]
+        },
+        {
+          "id": "2Muy2$LqT3swz5jHgf3zy0",
+          "name": "Labs",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 94.803,
+          "area_source": "qto",
+          "volume": 272.72004426882984,
+          "height": 2.87670636177063,
+          "zones": [
+            "Testing and QC"
+          ]
+        },
+        {
+          "id": "1OgeT5uvj2qOYS7sdT8F7$",
+          "name": "AdminOffice",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 35.126,
+          "area_source": "qto",
+          "volume": 101.04682231921015,
+          "height": 2.87670636177063,
+          "zones": [
+            "Admin"
+          ]
+        },
+        {
+          "id": "18$TwZGNTELBtW3tJdR4Kg",
+          "name": "Hostel",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 59.104,
+          "area_source": "qto",
+          "volume": 177.3120791183576,
+          "height": 3.0,
+          "zones": [
+            "Admin"
+          ]
+        },
+        {
+          "id": "2HG4EmmSr1UustHMj7CU9w",
+          "name": "Hostel",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 84.554,
+          "area_source": "qto",
+          "volume": 253.66138331073375,
+          "height": 3.0,
+          "zones": []
+        },
+        {
+          "id": "2p0fc3lFPADPw5zVkpvaB$",
+          "name": "Parking.001",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 95.108,
+          "area_source": "qto",
+          "volume": 130.9361311017357,
+          "height": 1.3767063617706299,
+          "zones": [
+            "Parking"
+          ]
+        },
+        {
+          "id": "0Mvq2I2WDB$Q6luhx3KSoo",
+          "name": "Parking",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 95.108,
+          "area_source": "qto",
+          "volume": 130.9361311017357,
+          "height": 1.3767063617706299,
+          "zones": [
+            "Parking"
+          ]
+        },
+        {
+          "id": "2dlEDiKdH2Jfdv3rIsQLDw",
+          "name": "Parking.001",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 95.108,
+          "area_source": "qto",
+          "volume": 130.9361311017357,
+          "height": 1.3767063617706299,
+          "zones": [
+            "Parking"
+          ]
+        },
+        {
+          "id": "1NPruq15zAMfCNK8PDlF1v",
+          "name": "Parking",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 95.108,
+          "area_source": "qto",
+          "volume": 130.9361311017357,
+          "height": 1.3767063617706299,
+          "zones": [
+            "Parking"
+          ]
+        },
+        {
+          "id": "3IFI8h8gr2XOOeia1qI1aG",
+          "name": "Parking.001",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 345.086,
+          "area_source": "qto",
+          "volume": 1725.431610874358,
+          "height": 5.0,
+          "zones": [
+            "Vehicular access"
+          ]
+        },
+        {
+          "id": "0c7GCrMgTAx81F9HwJu9_J",
+          "name": "Parking.001",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 277.558,
+          "area_source": "qto",
+          "volume": 1387.7889589747128,
+          "height": 5.0,
+          "zones": [
+            "Vehicular access"
+          ]
+        },
+        {
+          "id": "38zDCY80D7HuvFT01Vp5WI",
+          "name": "Parking.001",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 164.887,
+          "area_source": "qto",
+          "volume": 824.43400898869,
+          "height": 5.0,
+          "zones": [
+            "Vehicular access"
+          ]
+        },
+        {
+          "id": "2u1rfVaSDEORjfUwMGrJyr",
+          "name": "Parking.001",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 86.176,
+          "area_source": "qto",
+          "volume": 430.878796074007,
+          "height": 5.0,
+          "zones": [
+            "Vehicular access"
+          ]
+        },
+        {
+          "id": "2oRcLYD6vDKAvvOA9CTP8R",
+          "name": "Lift",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 47.628,
+          "area_source": "qto",
+          "volume": 137.01099437557406,
+          "height": 2.876706123352051,
+          "zones": [
+            "Horizontal Circulation"
+          ]
+        },
+        {
+          "id": "3feko8ySX4FAb089duKpRs",
+          "name": "Lift",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 15.111,
+          "area_source": "qto",
+          "volume": 43.4706540640412,
+          "height": 2.876706123352051,
+          "zones": [
+            "Horizontal Circulation"
+          ]
+        },
+        {
+          "id": "2QtNRhkizDVQx5PtcJj_Fh",
+          "name": "Stair",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 21.884,
+          "area_source": "qto",
+          "volume": 62.954106013368715,
+          "height": 2.876706123352051,
+          "zones": [
+            "Vertical Circulation"
+          ]
+        },
+        {
+          "id": "0605o7cdL0rBeXR_09m75N",
+          "name": "Parking.001",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 192.088,
+          "area_source": "qto",
+          "volume": 960.4422646180888,
+          "height": 5.0,
+          "zones": [
+            "Vehicular access"
+          ]
+        },
+        {
+          "id": "3rrvt1GLT6sx8RFdeOC5Zv",
+          "name": "Parking.001",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 30.733,
+          "area_source": "qto",
+          "volume": 153.66504721026593,
+          "height": 5.0,
+          "zones": [
+            "Vehicular access"
+          ]
+        },
+        {
+          "id": "01U8kPFpf5mAvwTHpGwcOX",
+          "name": "Lift",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 29.968,
+          "area_source": "qto",
+          "volume": 86.20962442196529,
+          "height": 2.876706123352051,
+          "zones": [
+            "Horizontal Circulation"
+          ]
+        },
+        {
+          "id": "3YKsLW$ZjB$x1mqebZYuoJ",
+          "name": "Stair",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 17.057,
+          "area_source": "qto",
+          "volume": 49.06750602540645,
+          "height": 2.876707077026367,
+          "zones": [
+            "Vertical Circulation"
+          ]
+        },
+        {
+          "id": "079c1hve16VBTYD1rRifiJ",
+          "name": "Parking",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 95.108,
+          "area_source": "qto",
+          "volume": 130.9361311017357,
+          "height": 1.3767063617706299,
+          "zones": [
+            "Parking"
+          ]
+        },
+        {
+          "id": "1zxfzVFcLD_wWGdn3gHXwF",
+          "name": "Lift",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 15.111,
+          "area_source": "qto",
+          "volume": 43.4706540640412,
+          "height": 2.876706123352051,
+          "zones": [
+            "Horizontal Circulation"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FF",
+      "elevation": null,
+      "spaces": [
+        {
+          "id": "1ARZNsdmr3PuPulfzwatDs",
+          "name": "Seminar Hall",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 74.714,
+          "area_source": "qto",
+          "volume": 214.93150205006265,
+          "height": 2.87670636177063,
+          "zones": [
+            "Training and Academics"
+          ]
+        },
+        {
+          "id": "0H9Q2gAkv2QBVm0LkTa1qH",
+          "name": "Seminar Hall",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 35.187,
+          "area_source": "qto",
+          "volume": 101.22308700518667,
+          "height": 2.87670636177063,
+          "zones": [
+            "Training and Academics"
+          ]
+        },
+        {
+          "id": "23bsYAQVb4YAGIW9vu$srD",
+          "name": "Seminar Hall",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 31.837,
+          "area_source": "qto",
+          "volume": 91.58636240200966,
+          "height": 2.87670636177063,
+          "zones": [
+            "Training and Academics"
+          ]
+        },
+        {
+          "id": "1ZKuTNWZLDnQ$hFFH5OY9Z",
+          "name": "Coworking space2",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 73.342,
+          "area_source": "qto",
+          "volume": 210.9842956728495,
+          "height": 2.87670636177063,
+          "zones": [
+            "Business Incubation"
+          ]
+        },
+        {
+          "id": "3Qs23teQPD4x0DxTpT2fny",
+          "name": "Labs 2",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 94.803,
+          "area_source": "qto",
+          "volume": 272.72004426882984,
+          "height": 2.87670636177063,
+          "zones": [
+            "R and D"
+          ]
+        },
+        {
+          "id": "0n8xsx_hf90BRgCj0hvgYT",
+          "name": "Toilets 2",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 17.65,
+          "area_source": "qto",
+          "volume": 50.77438403458994,
+          "height": 2.87670636177063,
+          "zones": [
+            "Sanitation"
+          ]
+        },
+        {
+          "id": "1nFu1l33j3POGU5MH_hGIX",
+          "name": "Toilets",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 18.555,
+          "area_source": "qto",
+          "volume": 53.3786989716643,
+          "height": 2.87670636177063,
+          "zones": [
+            "Sanitation"
+          ]
+        },
+        {
+          "id": "1aC52VS9f74h044kxTHidu",
+          "name": "Admin Zone",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 36.182,
+          "area_source": "qto",
+          "volume": 104.08603769908501,
+          "height": 2.876706838607788,
+          "zones": [
+            "Vacant "
+          ]
+        },
+        {
+          "id": "3tHhhqY7nDahcsNK$lVjhw",
+          "name": "Hostel",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 205.895,
+          "area_source": "qto",
+          "volume": 617.6856158943758,
+          "height": 3.0,
+          "zones": [
+            "Accomodation "
+          ]
+        },
+        {
+          "id": "3x$AEkSrT6FuWsZ1GfJUhu",
+          "name": "Lift",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 47.628,
+          "area_source": "qto",
+          "volume": 137.01099437557403,
+          "height": 2.876706123352051,
+          "zones": [
+            "Horizontal Circulation"
+          ]
+        },
+        {
+          "id": "3EoacGssT1Nf83rp7FsMIS",
+          "name": "Lift",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 15.111,
+          "area_source": "qto",
+          "volume": 43.4706540640412,
+          "height": 2.876706123352051,
+          "zones": [
+            "Horizontal Circulation"
+          ]
+        },
+        {
+          "id": "26O$7qZPT7v8jQBdBvzlk0",
+          "name": "Lift",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 29.968,
+          "area_source": "qto",
+          "volume": 86.20962442196529,
+          "height": 2.876706123352051,
+          "zones": [
+            "Horizontal Circulation"
+          ]
+        },
+        {
+          "id": "3xB4fWyfz7gOuDDWvp2Uk9",
+          "name": "Lift",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 7.453,
+          "area_source": "qto",
+          "volume": 21.439848601745705,
+          "height": 2.876707077026367,
+          "zones": [
+            "Vertical Circulation"
+          ]
+        },
+        {
+          "id": "3f5Uy_nTH0pQokbyoudXzG",
+          "name": "Lift",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 7.453,
+          "area_source": "qto",
+          "volume": 21.439848601745705,
+          "height": 2.876707077026367,
+          "zones": [
+            "Vertical Circulation"
+          ]
+        },
+        {
+          "id": "2jZj1IBYvCQw6JCil11BwM",
+          "name": "Stair",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 21.884,
+          "area_source": "qto",
+          "volume": 62.954106013368715,
+          "height": 2.876706123352051,
+          "zones": [
+            "Vertical Circulation"
+          ]
+        },
+        {
+          "id": "33QoOUCcj6qhV_xOOd66jv",
+          "name": "Conference",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 36.553,
+          "area_source": "qto",
+          "volume": 105.15199673038573,
+          "height": 2.87670636177063,
+          "zones": [
+            "Common Facilities and Building Services"
+          ]
+        },
+        {
+          "id": "1gtQero1n3lApQR6YoZL9L",
+          "name": "Coworking space2",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 57.038,
+          "area_source": "qto",
+          "volume": 164.081844064177,
+          "height": 2.87670636177063,
+          "zones": [
+            "Prototyping and Pilot Manufacturing"
+          ]
+        },
+        {
+          "id": "1$ruYWagT1Jv1DqdH9Bna7",
+          "name": "Lift",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 15.111,
+          "area_source": "qto",
+          "volume": 43.4706540640412,
+          "height": 2.876706123352051,
+          "zones": [
+            "Horizontal Circulation"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SF",
+      "elevation": null,
+      "spaces": [
+        {
+          "id": "0A1LSSWcL409kFR75V6Xix",
+          "name": "Seminar Hall",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 31.837,
+          "area_source": "qto",
+          "volume": 91.58636240200966,
+          "height": 2.87670636177063,
+          "zones": [
+            "Training and Academics"
+          ]
+        },
+        {
+          "id": "1S8qAObdnELhTM8L7oYSZv",
+          "name": "Seminar Hall",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 35.187,
+          "area_source": "qto",
+          "volume": 101.22308700518667,
+          "height": 2.87670636177063,
+          "zones": [
+            "Training and Academics"
+          ]
+        },
+        {
+          "id": "2vEmDWVvT2aA5SEsONdhXf",
+          "name": "Seminar Hall",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 74.714,
+          "area_source": "qto",
+          "volume": 214.93150205006265,
+          "height": 2.87670636177063,
+          "zones": [
+            "Training and Academics"
+          ]
+        },
+        {
+          "id": "2bjunCiwj41xR6GwPo_JiF",
+          "name": "Labs 2",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 94.803,
+          "area_source": "qto",
+          "volume": 272.72004426882984,
+          "height": 2.87670636177063,
+          "zones": [
+            "R and D"
+          ]
+        },
+        {
+          "id": "39AsSS0rj10PUGg$uUnQoc",
+          "name": "Coworking space2",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 73.505,
+          "area_source": "qto",
+          "volume": 211.4510948530044,
+          "height": 2.87670636177063,
+          "zones": [
+            "Vacant "
+          ]
+        },
+        {
+          "id": "309mf_jCn28h8iGPiq$s5f",
+          "name": "Toilets 2",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 17.65,
+          "area_source": "qto",
+          "volume": 50.77438403458994,
+          "height": 2.87670636177063,
+          "zones": [
+            "Sanitation"
+          ]
+        },
+        {
+          "id": "27C0Pd4aPA_gAy$c9BDE9S",
+          "name": "Toilets",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 18.555,
+          "area_source": "qto",
+          "volume": 53.3786989716643,
+          "height": 2.87670636177063,
+          "zones": [
+            "Sanitation"
+          ]
+        },
+        {
+          "id": "0xs$M1VIz2SwAbyVBh5JRy",
+          "name": "Admin Zone",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 36.182,
+          "area_source": "qto",
+          "volume": 104.08603769908501,
+          "height": 2.876706838607788,
+          "zones": [
+            "Vacant "
+          ]
+        },
+        {
+          "id": "2U2oeb3pn5p8amBQMwZgNj",
+          "name": "Hostel",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 205.895,
+          "area_source": "qto",
+          "volume": 617.6856158943758,
+          "height": 3.0,
+          "zones": [
+            "Accomodation "
+          ]
+        },
+        {
+          "id": "2_1YDZUkj1PhGyWC$f80pE",
+          "name": "Lift",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 47.628,
+          "area_source": "qto",
+          "volume": 137.01099437557403,
+          "height": 2.876706123352051,
+          "zones": [
+            "Horizontal Circulation"
+          ]
+        },
+        {
+          "id": "2fKpREWfn5J8bykWbYs$GX",
+          "name": "Lift",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 15.111,
+          "area_source": "qto",
+          "volume": 43.4706540640412,
+          "height": 2.876706123352051,
+          "zones": [
+            "Horizontal Circulation"
+          ]
+        },
+        {
+          "id": "1bYcFLaTDEfvakyBZ7Aje4",
+          "name": "Lift",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 29.968,
+          "area_source": "qto",
+          "volume": 86.20962442196529,
+          "height": 2.876706123352051,
+          "zones": [
+            "Horizontal Circulation"
+          ]
+        },
+        {
+          "id": "2p$9i2wzzEffG9BzMdkqjg",
+          "name": "Stair",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 17.057,
+          "area_source": "qto",
+          "volume": 49.06750602540645,
+          "height": 2.876707077026367,
+          "zones": [
+            "Vertical Circulation"
+          ]
+        },
+        {
+          "id": "0vIoRc8PvDyAWE_lxBLbIE",
+          "name": "Lift",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 7.453,
+          "area_source": "qto",
+          "volume": 21.439848601745705,
+          "height": 2.876707077026367,
+          "zones": [
+            "Vertical Circulation"
+          ]
+        },
+        {
+          "id": "0P8WnqVC16wu5$rLsE3D45",
+          "name": "Lift",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 7.453,
+          "area_source": "qto",
+          "volume": 21.439848601745705,
+          "height": 2.876707077026367,
+          "zones": [
+            "Vertical Circulation"
+          ]
+        },
+        {
+          "id": "3hD2LP2Zn3_QouE5GQuwoX",
+          "name": "Stair",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 21.884,
+          "area_source": "qto",
+          "volume": 62.954106013368715,
+          "height": 2.876706123352051,
+          "zones": [
+            "Vertical Circulation"
+          ]
+        },
+        {
+          "id": "3uUtF2VGL60x0ac$tqtSA9",
+          "name": "Conference",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 37.203,
+          "area_source": "qto",
+          "volume": 107.0214436284109,
+          "height": 2.87670636177063,
+          "zones": [
+            "Common Facilities and Building Services"
+          ]
+        },
+        {
+          "id": "14i6URT$L069CnBXpX8id5",
+          "name": "Coworking space2",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 57.038,
+          "area_source": "qto",
+          "volume": 164.08182900222096,
+          "height": 2.87670636177063,
+          "zones": [
+            "R and D"
+          ]
+        },
+        {
+          "id": "0VoDrmv41FDfPCo82ighGw",
+          "name": "Lift",
+          "long_name": null,
+          "predefined_type": "SPACE",
+          "area": 15.111,
+          "area_source": "qto",
+          "volume": 43.4706540640412,
+          "height": 2.876706123352051,
+          "zones": [
+            "Horizontal Circulation"
+          ]
+        }
+      ]
+    }
+  ]
+}
